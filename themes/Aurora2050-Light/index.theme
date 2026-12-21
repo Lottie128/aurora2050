@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Aurora2050-Light
+Comment=Aurora 2050 • Frost
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+Name=Aurora2050-Light
+GtkTheme=Aurora2050-Light
+MetacityTheme=Aurora2050-Light
+IconTheme=Aurora2050-Light
+CursorTheme=slitaz-polar
+ButtonLayout=close,minimize,maximize:

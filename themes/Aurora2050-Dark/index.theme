@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Aurora2050-Dark
+Comment=Aurora 2050 for Cocon and Openbox
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+Name=Aurora2050-Dark
+GtkTheme=Aurora2050-Dark
+MetacityTheme=Aurora2050-Dark
+IconTheme=Aurora2050
+CursorTheme=slitaz-polar
+ButtonLayout=close,minimize,maximize:

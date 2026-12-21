@@ -1,0 +1,11 @@
+#!/bin/sh
+exec compton --backend xrender --sw-opti --refresh-rate 30 --use-ewmh-active-win --detect-client-opacity \
+ --blur-background --blur-background-fixed --resize-damage 4 \
+ --blur-kern '9,1,.48,.68,.85,.95,.95,.85,.68,.48;1,9,.48,.68,.85,.95,.95,.85,.68,.48' \
+ --blur-background-exclude "window_type = 'desktop' || fullscreen || !(class_g = 'Cocon-panel' || class_g = 'Cocon-dash' || class_g = 'Cocon-dock' || class_g = 'Cocon-ctrl' || class_g = 'Cocon-edit' || class_g = 'Cocon-prefs' || window_type = 'popup_menu' || window_type = 'dropdown_menu')" \
+ --opacity-rule "82:class_g = 'Cocon-panel' && window_type = 'dock'" \
+ --opacity-rule "84:class_g = 'Cocon-dash'" \
+ --opacity-rule "89:class_g = 'Cocon-dock'" \
+ --opacity-rule "91:(class_g = 'Tazterm' || class_g = 'XTerm' || class_g = 'Sakura') && window_type = 'normal' && !fullscreen" \
+ --opacity-rule "84:(class_g = 'Cocon-ctrl' || class_g = 'Cocon-prefs' || class_g = 'Cocon-edit') && !fullscreen" \
+ -m 0.86 -c -C -G -z -r 12 -l -12 -t -10 -o 0.30 --shadow-exclude "window_type = 'desktop' || class_g = 'Cocon-dash' || class_g = 'Cocon-dock' || fullscreen || argb" "$@"

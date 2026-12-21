@@ -1,0 +1,164 @@
+#!/bin/sh
+# Apply an installed Aurora 2050 theme to the current SliTaz account.
+set -eu
+umask 077
+cd "$HOME"
+state=.local/state/aurora2050
+original=$state/original
+assets=.local/share/aurora2050-theme
+gtk=.config/gtk-3.0
+openbox=.config/openbox/rc.xml
+cocon=.config/cocon/files.conf
+files=".gtkrc-2.0 $gtk/settings.ini $gtk/gtk.css $openbox"
+
+fail() {
+    echo "$*" >&2
+    exit 1
+}
+
+case ${1:-} in
+    dark)  theme=Aurora2050-Dark;  icons=Aurora2050;       dark=1 ;;
+    light) theme=Aurora2050-Light; icons=Aurora2050-Light; dark=0 ;;
+    restore) [ -d "$original" ] || fail "No original settings to restore." ;;
+    *) fail "Usage: aurora light|dark|restore" ;;
+esac
+
+# Only manage Cocon wallpaper if a configuration existed on first use.
+if [ -d "$original" ]; then
+    if [ -e "$original/$cocon" ] || [ -L "$original/$cocon" ]; then
+        files="$files $cocon"
+    fi
+elif [ -f "$cocon" ]; then
+    files="$files $cocon"
+fi
+for file in $files; do
+    if [ -e "$file" ] && [ ! -f "$file" ]; then
+        fail "Expected a regular file at $HOME/$file."
+    fi
+done
+
+# Preserve relative symlinks themselves, and write replacements atomically.
+snapshot() {
+    for file in $files; do
+        if [ -e "$file" ] || [ -L "$file" ]; then
+            mkdir -p "$1/$(dirname "$file")"
+            cp -P "$file" "$1/$file"
+        fi
+    done
+}
+
+reload() {
+    if [ -n "${DISPLAY:-}" ]; then
+        cocon-session --reload || :
+        openbox --reconfigure || :
+        cocon-panel --reload || :
+    fi
+}
+
+if [ "$1" = restore ]; then
+    saved=$(mktemp -d "$state/before-restore.XXXXXX")
+    snapshot "$saved"
+    for file in $files; do
+        if [ -e "$file" ] || [ -L "$file" ]; then
+            rm "$file"
+        fi
+        if [ -e "$original/$file" ] || [ -L "$original/$file" ]; then
+            mkdir -p "$(dirname "$file")"
+            cp -P "$original/$file" "$file"
+        fi
+    done
+    mv "$original" "$saved/original"
+    reload
+    echo "Restored prior settings. A copy of the replaced files is in $HOME/$saved."
+    exit
+fi
+
+[ -f ".themes/$theme/gtk-3.0/gtk.css" ] && [ -f ".icons/$icons/index.theme" ] &&
+    [ -f "$assets/cocon.css" ] && [ -f "$assets/Refraction.jpg" ] ||
+    fail "Install Aurora 2050 before selecting a palette."
+if [ ! -d "$original" ]; then
+    mkdir -p "$state"
+    saved=$(mktemp -d "$state/initial.XXXXXX")
+    snapshot "$saved"
+    mv "$saved" "$original"
+fi
+mkdir -p "$gtk" .config/openbox
+
+# Read replacement lines from stdin. Keep other keys, comments and sections.
+settings() {
+    source=$1
+    if [ ! -f "$source" ]; then source=${3:-/dev/null}; fi
+    tmp=$(mktemp "$1.XXXXXX")
+    awk -v section="$2" '
+        FILENAME == "-" {
+            lines[++n]=$0
+            sub(/=.*/, "")
+            replace[$0]=1
+            next
+        }
+        function insert( i) {
+            for (i=1; i<=n; i++) print lines[i]
+            done=1
+        }
+        /^\[/ {
+            active=($0==section)
+            print
+            if (active && !done) insert()
+            next
+        }
+        (active || !section) && /=/ {
+            key=$0
+            sub(/=.*/, "", key)
+            gsub(/[[:space:]]/, "", key)
+            if (key in replace) next
+        }
+        { print }
+        END {
+            if (!done) {
+                if (section) print section
+                insert()
+            }
+        }
+    ' - "$source" > "$tmp"
+    mv "$tmp" "$1"
+}
+
+settings "$gtk/settings.ini" '[Settings]' /etc/xdg/gtk-3.0/settings.ini <<EOF
+gtk-theme-name=$theme
+gtk-icon-theme-name=$icons
+gtk-application-prefer-dark-theme=$dark
+gtk-decoration-layout=close,minimize,maximize:
+EOF
+settings .gtkrc-2.0 '' <<EOF
+gtk-theme-name="$theme"
+gtk-icon-theme-name="$icons"
+EOF
+
+import='@import url("../../.local/share/aurora2050-theme/cocon.css");'
+if ! grep -Fxq "$import" "$gtk/gtk.css" 2>/dev/null; then
+    tmp=$(mktemp "$gtk/gtk.css.XXXXXX")
+    echo "$import" > "$tmp"
+    if [ -f "$gtk/gtk.css" ]; then cat "$gtk/gtk.css" >> "$tmp"; fi
+    mv "$tmp" "$gtk/gtk.css"
+fi
+
+rc=$openbox
+if [ ! -f "$rc" ]; then rc=/etc/xdg/openbox/rc.xml; fi
+tmp=$(mktemp "$openbox.XXXXXX")
+awk -v theme="$theme" '
+    /<theme>/ { title=1 }
+    title && sub(/<name>[^<]*<\/name>/, "<name>" theme "</name>") { title=0 }
+    /<\/theme>/ { title=0 }
+    { print }
+' "$rc" > "$tmp"
+mv "$tmp" "$openbox"
+
+if [ -f "$cocon" ] && { [ -e "$original/$cocon" ] || [ -L "$original/$cocon" ]; }; then
+    settings "$cocon" '[desktop]' <<EOF
+wallpaper=$HOME/$assets/Refraction.jpg
+wallpaper-light=$HOME/$assets/Refraction.jpg
+wallpaper-dark=$HOME/$assets/Refraction.jpg
+EOF
+fi
+reload
+echo "$theme applied. Sign out and back in to refresh any remaining windows."

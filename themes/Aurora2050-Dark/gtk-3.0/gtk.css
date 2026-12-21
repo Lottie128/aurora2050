@@ -1,0 +1,1117 @@
+/* Aurora2050-Dark — GTK 3.22
+ * Midnight glass, ice blue (#65e6fa) accent.
+ */
+
+@define-color fg_color #ecf5ff;
+@define-color bg_color #161e36;
+@define-color base_color #10162a;
+@define-color text_color #ecf5ff;
+@define-color selected_bg_color #65e6fa;
+@define-color selected_fg_color #09152b;
+@define-color tooltip_bg_color #243252;
+@define-color tooltip_fg_color #ecf5ff;
+@define-color borders #344466;
+@define-color insensitive_fg_color #889ab8;
+@define-color insensitive_bg_color #161e36;
+@define-color link_color #8bcaff;
+@define-color warning_color #ffd78c;
+@define-color error_color #ff8099;
+@define-color success_color #61e4b1;
+@define-color theme_unfocused_fg_color #aabbd7;
+@define-color theme_unfocused_bg_color #161e36;
+@define-color theme_unfocused_selected_bg_color #50688c;
+@define-color theme_unfocused_selected_fg_color #ecf5ff;
+@define-color content_view_bg @base_color;
+@define-color placeholder_text_color #889ab8;
+
+* {
+	-gtk-secondary-caret-color: @selected_bg_color;
+	outline-color: alpha(@selected_bg_color, 0.55);
+	outline-style: dashed;
+	outline-offset: -3px;
+	outline-width: 1px;
+	-gtk-outline-radius: 3px;
+}
+
+.background {
+	color: @fg_color;
+	background-color: @bg_color;
+}
+
+*:disabled {
+	color: @insensitive_fg_color;
+	-gtk-icon-effect: dim;
+}
+
+.view,
+.view:hover,
+iconview,
+textview,
+textview text {
+	color: @text_color;
+	background-color: @base_color;
+}
+
+.view:selected,
+.view:selected:focus,
+iconview:selected,
+textview text:selected,
+textview text selection,
+label selection,
+entry selection {
+	color: @selected_fg_color;
+	background-color: @selected_bg_color;
+}
+
+.rubberband,
+rubberband {
+	border: 1px solid @selected_bg_color;
+	background-color: alpha(@selected_bg_color, 0.22);
+}
+
+/* Windows / dialogs */
+
+window,
+dialog,
+messagedialog,
+.background window {
+	color: @fg_color;
+	background-color: @bg_color;
+}
+
+decoration {
+	border-radius: 4px;
+	border: 1px solid @borders;
+	background-color: @bg_color;
+	box-shadow: 0 3px 12px alpha(black, 0.45);
+}
+
+.csd decoration {
+	border-radius: 4px;
+}
+
+/* No compositor (Openbox alone): GTK would still reserve the shadow area
+ * around client-side decorated windows (Firefox) as empty margins. */
+.solid-csd decoration {
+	margin: 0;
+	padding: 3px 3px 4px;	/* resize grab: 4 px, 5 at the bottom */
+	border: 1px solid @borders;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+/* Maximized or tiled: no frame, GTK drops the resize areas anyway */
+.solid-csd.maximized decoration,
+.solid-csd.tiled decoration {
+	border-width: 0;
+	padding: 0;
+}
+
+.csd.popup decoration,
+.solid-csd.popup decoration {
+	margin: 0;
+	border: 1px solid @borders;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+messagedialog .titlebar,
+dialog .titlebar {
+	min-height: 24px;
+	background-color: @bg_color;
+	color: @fg_color;
+	border-bottom: 1px solid @borders;
+}
+
+/* Header bar */
+
+headerbar,
+.titlebar {
+	min-height: 36px;
+	padding: 4px 8px;
+	/* Grey: under the Openbox frame (its active border is the orange
+	 * one) an orange line here doubled it. */
+	border-bottom: 1px solid @borders;
+	background-color: #161e36;
+	color: @fg_color;
+	box-shadow: none;
+}
+
+headerbar:backdrop,
+.titlebar:backdrop {
+	color: @theme_unfocused_fg_color;
+}
+
+headerbar .title {
+	font-weight: bold;
+}
+
+headerbar button,
+.titlebar button {
+	min-height: 24px;
+}
+
+/* Buttons */
+
+button {
+	min-height: 24px;
+	min-width: 16px;
+	padding: 4px 10px;
+	border: 1px solid @borders;
+	border-radius: 4px;
+	background-color: #243252;
+	color: @fg_color;
+	box-shadow: none;
+	text-shadow: none;
+	-gtk-icon-shadow: none;
+}
+
+button:hover {
+	background-color: #304368;
+	border-color: #50688c;
+}
+
+button:active,
+button:checked {
+	background-color: #10162a;
+	border-color: @selected_bg_color;
+}
+
+button:disabled {
+	background-color: #1d2947;
+	color: @insensitive_fg_color;
+}
+
+button.flat,
+button.flat:hover {
+	border-color: transparent;
+	background-color: transparent;
+}
+
+button.flat:hover {
+	background-color: alpha(white, 0.06);
+}
+
+button.suggested-action {
+	background-color: @selected_bg_color;
+	color: @selected_fg_color;
+	border-color: @selected_bg_color;
+}
+
+button.suggested-action:hover {
+	background-color: #a0f4ff;
+	border-color: #a0f4ff;
+}
+
+button.destructive-action {
+	background-color: #8a3030;
+	color: #f2e8e8;
+	border-color: #8a3030;
+}
+
+button.destructive-action:hover {
+	background-color: #a43c3c;
+}
+
+button.link,
+.link {
+	color: @link_color;
+}
+
+.linked > button,
+.linked > entry {
+	border-radius: 0;
+}
+
+.linked > button:first-child,
+.linked > entry:first-child {
+	border-top-left-radius: 4px;
+	border-bottom-left-radius: 4px;
+}
+
+.linked > button:last-child,
+.linked > entry:last-child {
+	border-top-right-radius: 4px;
+	border-bottom-right-radius: 4px;
+}
+
+/* Entries / spin */
+
+entry,
+spinbutton {
+	min-height: 26px;
+	padding: 4px 8px;
+	border: 1px solid @borders;
+	border-radius: 4px;
+	background-color: @base_color;
+	color: @text_color;
+	caret-color: @text_color;
+	box-shadow: none;
+}
+
+entry:focus,
+spinbutton:focus {
+	border-color: @selected_bg_color;
+}
+
+entry:disabled,
+spinbutton:disabled {
+	background-color: #161e36;
+	color: @insensitive_fg_color;
+}
+
+entry image {
+	color: #aabbd7;
+}
+
+/* room between the icon (search loupe, clear) and the text */
+entry image.left {
+	margin-right: 6px;
+}
+
+entry image.right {
+	margin-left: 6px;
+}
+
+entry progress,
+progressbar progress {
+	background-color: @selected_bg_color;
+	color: @selected_fg_color;
+	border-radius: 2px;
+}
+
+/* Notebooks / tabs */
+
+notebook {
+	background-color: @bg_color;
+	border: none;
+}
+
+notebook > header {
+	background-color: #111932;
+	border-color: @borders;
+	padding: 0;
+}
+
+notebook > header tabs tab {
+	min-height: 28px;
+	padding: 8px 14px;
+	background-color: transparent;
+	color: #aabbd7;
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+notebook > header tabs tab:hover {
+	color: @fg_color;
+	background-color: alpha(white, 0.04);
+}
+
+notebook > header tabs tab:checked {
+	color: @fg_color;
+	background-color: @bg_color;
+	box-shadow: inset 0 -2px 0 @selected_bg_color;
+}
+
+notebook > stack {
+	background-color: @bg_color;
+}
+
+/* Menus */
+
+menubar {
+	background-color: @bg_color;
+	color: @fg_color;
+	padding: 3px 4px;
+	border: none;
+	box-shadow: none;
+}
+
+menubar > menuitem {
+	padding: 4px 8px;
+	border-radius: 0;
+}
+
+menubar > menuitem:hover {
+	background-color: @selected_bg_color;
+	color: @selected_fg_color;
+}
+
+menu,
+.menu {
+	background-color: #111932;
+	color: @fg_color;
+	border: 1px solid @borders;
+	padding: 4px 0;
+	box-shadow: 0 4px 14px alpha(black, 0.4);
+}
+
+menu menuitem,
+.menu menuitem {
+	padding: 6px 12px;
+	min-height: 20px;
+}
+
+menu menuitem:hover,
+menu menuitem:active,
+.menu menuitem:hover {
+	background-color: @selected_bg_color;
+	color: @selected_fg_color;
+}
+
+menu menuitem:disabled,
+.menu menuitem:disabled {
+	color: @insensitive_fg_color;
+}
+
+separator,
+menu separator {
+	min-height: 1px;
+	min-width: 1px;
+	background-color: @borders;
+	margin: 4px 6px;
+}
+
+popover {
+	background-color: #111932;
+	color: @fg_color;
+	border: 1px solid @borders;
+	border-radius: 6px;
+	box-shadow: 0 4px 16px alpha(black, 0.4);
+	padding: 6px;
+}
+
+/* Popover menus (GtkMenuButton + GMenu, e.g. the spk hamburger menu):
+ * rows are modelbuttons, not menuitems — without this they render
+ * as plain text with no hover feedback. */
+modelbutton {
+	padding: 6px 12px;
+	min-height: 20px;
+}
+
+modelbutton:hover,
+modelbutton:active {
+	background-color: @selected_bg_color;
+	color: @selected_fg_color;
+}
+
+/* GTK focuses the first row when the popover opens: an outline only,
+ * or that row stays highlighted while the mouse is on another one. */
+modelbutton:focus {
+	box-shadow: inset 0 0 0 1px alpha(@selected_bg_color, 0.6);
+}
+
+modelbutton:disabled {
+	color: @insensitive_fg_color;
+}
+
+popover modelbutton {
+	border-radius: 4px;
+}
+
+/* Tree / list */
+
+treeview.view {
+	border: none;
+	background-color: @base_color;
+	color: @text_color;
+}
+
+treeview.view:selected,
+treeview.view:selected:focus {
+	background-color: @selected_bg_color;
+	color: @selected_fg_color;
+}
+
+treeview.view:hover {
+	background-color: #161e36;
+}
+
+/* Declared after :hover so the row under the pointer keeps the selection
+ * background: hover alone dropped it (dark text on a dark row in Dark). */
+treeview.view:selected:hover {
+	background-color: @selected_bg_color;
+	color: @selected_fg_color;
+}
+
+treeview.view header button {
+	background-color: #1d2947;
+	color: #aabbd7;
+	border: none;
+	border-bottom: 1px solid @borders;
+	border-radius: 0;
+	padding: 4px 8px;
+	font-weight: bold;
+}
+
+treeview.view header button:hover {
+	color: @fg_color;
+	background-color: #243252;
+}
+
+list,
+list row {
+	background-color: @base_color;
+	color: @text_color;
+}
+
+list row:hover {
+	background-color: #161e36;
+}
+
+list row:selected {
+	background-color: @selected_bg_color;
+	color: @selected_fg_color;
+}
+
+row:selected {
+	background-color: @selected_bg_color;
+	color: @selected_fg_color;
+}
+
+/* Scrollbars */
+
+scrollbar {
+	background-color: transparent;
+	border: none;
+	padding: 0;
+	/* no arrow buttons at the ends (GTK default: on) */
+	-GtkScrollbar-has-backward-stepper: false;
+	-GtkScrollbar-has-forward-stepper: false;
+}
+
+scrollbar slider {
+	min-width: 8px;
+	min-height: 8px;
+	margin: 2px;
+	border: none;
+	border-radius: 8px;
+	background-color: #536b95;
+}
+
+scrollbar slider:hover {
+	background-color: #889ab8;
+}
+
+scrollbar slider:active {
+	background-color: @selected_bg_color;
+}
+
+scrollbar.overlay-indicator slider {
+	min-width: 6px;
+	min-height: 6px;
+}
+
+overshoot.top,
+overshoot.bottom,
+overshoot.left,
+overshoot.right,
+undershoot.top,
+undershoot.bottom,
+undershoot.left,
+undershoot.right {
+	background-image: none;
+	background-color: transparent;
+	border: none;
+	box-shadow: none;
+}
+
+/* Scale */
+
+scale {
+	padding: 8px;
+}
+
+scale trough {
+	min-height: 4px;
+	min-width: 4px;
+	border: none;
+	border-radius: 4px;
+	background-color: #243252;
+}
+
+scale highlight {
+	border: none;
+	border-radius: 4px;
+	background-color: @selected_bg_color;
+}
+
+scale slider {
+	min-width: 14px;
+	min-height: 14px;
+	margin: -5px;
+	border: none;
+	border-radius: 10px;
+	background-color: @fg_color;
+	box-shadow: 0 1px 3px alpha(black, 0.4);
+}
+
+scale slider:hover {
+	background-color: @selected_bg_color;
+}
+
+/* Progress */
+
+progressbar trough {
+	min-height: 6px;
+	border: none;
+	border-radius: 4px;
+	background-color: #243252;
+}
+
+progressbar progress {
+	border: none;
+	border-radius: 4px;
+	background-color: @selected_bg_color;
+}
+
+/* Switch */
+
+switch {
+	min-width: 40px;
+	min-height: 20px;
+	border: none;
+	border-radius: 12px;
+	background-color: #243252;
+	color: transparent;
+	box-shadow: none;
+}
+
+switch:checked {
+	background-color: @selected_bg_color;
+}
+
+/* Insensitive switches inherit the disabled text color and show
+   "OFF" over the slider: keep the label hidden there too. */
+switch:disabled {
+	color: transparent;
+	background-color: #1d2947;
+}
+
+switch:disabled slider {
+	background-color: @insensitive_fg_color;
+}
+
+switch slider {
+	min-width: 16px;
+	min-height: 16px;
+	border-radius: 10px;
+	background-color: @fg_color;
+	border: none;
+}
+
+switch:checked slider {
+	background-color: @selected_fg_color;
+}
+
+/* GTK 3.24 draws the keyboard focus ring around the slider, with the
+   slider's outline: the global 3px radius made it a square on the knob. */
+switch,
+switch slider {
+	outline-offset: -1px;
+	-gtk-outline-radius: 8px;
+}
+
+/* Check / radio */
+
+check,
+radio {
+	min-width: 14px;
+	min-height: 14px;
+	margin: 0 4px;
+	border: 1px solid #536b95;
+	background-color: @base_color;
+	box-shadow: none;
+	-gtk-icon-shadow: none;
+	color: @selected_fg_color;
+}
+
+check {
+	border-radius: 3px;
+}
+
+radio {
+	border-radius: 10px;
+}
+
+check:hover,
+radio:hover {
+	border-color: @selected_bg_color;
+}
+
+check:checked,
+check:indeterminate,
+radio:checked,
+radio:indeterminate {
+	background-color: @selected_bg_color;
+	border-color: @selected_bg_color;
+	color: @selected_fg_color;
+}
+
+check:checked {
+	-gtk-icon-source: -gtk-icontheme("object-select-symbolic");
+}
+
+check:indeterminate {
+	-gtk-icon-source: -gtk-icontheme("list-remove-symbolic");
+}
+
+radio:checked {
+	-gtk-icon-source: -gtk-icontheme("object-select-symbolic");
+}
+
+check:disabled,
+radio:disabled {
+	background-color: #1d2947;
+	border-color: @borders;
+}
+
+/* Combobox */
+
+combobox button {
+	padding: 4px 8px;
+}
+
+/* GTK 3.22 draws no combobox arrow unless the theme names an icon
+   (seen with gtk3-widget-factory: blank arrow buttons). */
+combobox arrow,
+combobox button.combo arrow {
+	-gtk-icon-source: -gtk-icontheme("pan-down-symbolic");
+	min-width: 16px;
+	min-height: 16px;
+	color: @fg_color;
+}
+
+combobox button.combo:disabled arrow {
+	color: @insensitive_fg_color;
+}
+
+/* Expander: same as the combobox, no arrow unless the theme names one,
+   so a GtkExpander title looked like plain text. */
+
+expander title > arrow {
+	-gtk-icon-source: -gtk-icontheme("pan-end-symbolic");
+	min-width: 16px;
+	min-height: 16px;
+}
+
+expander title > arrow:dir(rtl) {
+	-gtk-icon-source: -gtk-icontheme("pan-end-symbolic-rtl");
+}
+
+expander title > arrow:checked {
+	-gtk-icon-source: -gtk-icontheme("pan-down-symbolic");
+}
+
+expander title:hover > arrow {
+	color: @selected_bg_color;
+}
+
+/* Frames / paned */
+
+frame > border,
+.frame {
+	border: 1px solid @borders;
+	border-radius: 4px;
+}
+
+paned > separator {
+	min-width: 4px;
+	min-height: 4px;
+	background-color: @bg_color;
+}
+
+/* Tooltip */
+
+tooltip,
+tooltip.background {
+	background-color: @tooltip_bg_color;
+	color: @tooltip_fg_color;
+	border: 1px solid @borders;
+	border-radius: 4px;
+	padding: 6px 8px;
+}
+
+tooltip * {
+	background-color: transparent;
+	color: @tooltip_fg_color;
+}
+
+/* Sidebar / places */
+
+.sidebar,
+placessidebar,
+stacksidebar {
+	background-color: #111932;
+	color: @fg_color;
+	border: none;
+}
+
+.sidebar row,
+placessidebar row {
+	padding: 4px 8px;
+	border-radius: 0;
+}
+
+placessidebar row image.sidebar-icon:dir(ltr) {
+	padding-right: 8px;
+}
+
+placessidebar row image.sidebar-icon:dir(rtl) {
+	padding-left: 8px;
+}
+
+.sidebar row:hover,
+placessidebar row:hover {
+	background-color: #161e36;
+}
+
+.sidebar row:selected,
+placessidebar row:selected {
+	background-color: @selected_bg_color;
+	color: @selected_fg_color;
+}
+
+/* Infobar */
+
+infobar {
+	border: none;
+	padding: 6px;
+}
+
+infobar.info {
+	background-color: #243044;
+	color: @fg_color;
+}
+
+infobar.warning {
+	background-color: #3a2e18;
+	color: @fg_color;
+}
+
+infobar.error {
+	background-color: #3a1e1e;
+	color: @fg_color;
+}
+
+infobar.question {
+	background-color: #243044;
+	color: @fg_color;
+}
+
+/* Action bar / status */
+
+actionbar,
+statusbar,
+.statusbar {
+	background-color: #111932;
+	color: #aabbd7;
+	border-top: 1px solid @borders;
+	padding: 2px 6px;
+}
+
+/* Calendar */
+
+calendar {
+	background-color: @base_color;
+	color: @text_color;
+	border: 1px solid @borders;
+}
+
+calendar:selected {
+	background-color: @selected_bg_color;
+	color: @selected_fg_color;
+}
+
+calendar.header {
+	background-color: #1d2947;
+}
+
+calendar.highlight {
+	color: @selected_bg_color;
+}
+
+/* File chooser */
+
+filechooser {
+	background-color: @bg_color;
+}
+
+filechooser .sidebar {
+	background-color: #111932;
+}
+
+/* Toolbar */
+
+toolbar {
+	background-color: @bg_color;
+	border: none;
+	padding: 5px 6px;
+}
+
+toolbar button {
+	padding: 4px 6px;
+}
+
+searchbar {
+	background-color: @bg_color;
+	border-bottom: 1px solid @borders;
+}
+
+/* Spin internals */
+
+spinbutton button {
+	border-radius: 0;
+	min-height: 16px;
+	padding: 0 4px;
+}
+
+/* the inner entry of a spin: the spinbutton already draws the frame */
+spinbutton:not(.vertical) {
+	padding: 0;
+}
+
+spinbutton:not(.vertical) entry {
+	min-height: 0;
+	border: none;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+}
+
+/* Level bar */
+
+levelbar trough {
+	background-color: #243252;
+	border-radius: 4px;
+	border: none;
+	min-height: 6px;
+}
+
+levelbar block.filled {
+	background-color: @selected_bg_color;
+	border: none;
+}
+
+levelbar block.full {
+	background-color: @success_color;
+}
+
+levelbar block.high {
+	background-color: @selected_bg_color;
+}
+
+levelbar block.low {
+	background-color: @error_color;
+}
+
+/* Color chooser */
+
+colorswatch {
+	border-radius: 4px;
+	border: 1px solid @borders;
+}
+
+/* Selection mode */
+
+.selection-mode headerbar,
+.selection-mode .titlebar {
+	background-color: #3a2e18;
+	border-bottom-color: @selected_bg_color;
+}
+
+/* OSD */
+
+.osd {
+	background-color: alpha(#10162a, 0.92);
+	color: @fg_color;
+	border: 1px solid @borders;
+	border-radius: 6px;
+}
+
+.osd button {
+	background-color: #243252;
+	border-color: @borders;
+}
+
+/* App notifications */
+
+.app-notification {
+	background-color: #243252;
+	color: @fg_color;
+	border-radius: 6px;
+	padding: 8px;
+}
+
+/* Tab close buttons stay compact */
+
+notebook tab button {
+	min-height: 16px;
+	min-width: 16px;
+	padding: 0;
+	border: none;
+	background-color: transparent;
+}
+
+/* Path bar */
+
+.path-bar button {
+	padding: 2px 8px;
+}
+
+/* GtkSwitch labels (3.22 still draws text in some themes) */
+
+switch slider {
+	background-image: none;
+}
+
+/* GtkSpinner: GTK3 turns it only through the theme's CSS */
+
+@keyframes spin {
+	to { -gtk-icon-transform: rotate(1turn); }
+}
+
+spinner {
+	opacity: 0;
+}
+
+spinner:checked {
+	opacity: 1;
+	animation: spin 1s linear infinite;
+}
+
+spinner:checked:disabled {
+	opacity: 0.5;
+}
+
+/* Aurora 2050 */
+@define-color theme_bg_color @bg_color;
+@define-color theme_fg_color @fg_color;
+@define-color theme_base_color @base_color;
+@define-color theme_text_color @text_color;
+@define-color theme_selected_bg_color @selected_bg_color;
+@define-color theme_selected_fg_color @selected_fg_color;
+@define-color accent_violet #aa99ff;
+headerbar, .titlebar, toolbar {
+  background-image: linear-gradient(to bottom, #202d4b, #161e36);
+  box-shadow: inset 0 1px rgba(220,243,255,0.07);
+}
+headerbar:backdrop, .titlebar:backdrop { background-image: none; }
+button, entry, spinbutton, frame > border { border-radius: 10px; }
+button:not(.flat):not(.titlebutton) {
+  background-image: linear-gradient(to bottom, rgba(223,239,255,0.07), rgba(223,239,255,0));
+}
+button.suggested-action {
+  background-image: linear-gradient(110deg, #76efff, #94baff);
+  border-color: #92dfff;
+  font-weight: bold;
+}
+button.suggested-action:hover { background-image: linear-gradient(110deg,#b5f8ff,#a8ceff); }
+button:checked, button:active { box-shadow: inset 0 0 0 1px alpha(@selected_bg_color,0.24); }
+button.flat, button.titlebutton { box-shadow: none; }
+entry { padding: 5px 10px; caret-color: @selected_bg_color; }
+entry.search { border-radius: 20px; }
+entry:focus { box-shadow: inset 0 0 0 1px alpha(@selected_bg_color,0.3); }
+menu, .menu { padding: 5px; }
+menu menuitem, modelbutton, .sidebar row { border-radius: 8px; }
+menu menuitem:hover, .menu menuitem:hover, modelbutton:hover {
+  background-image: linear-gradient(110deg,#80e9ff,#acadff);
+  color: #09152b;
+}
+popover { border-radius: 14px; }
+notebook > header { padding: 4px; }
+notebook > header tabs tab { min-height: 22px; padding: 5px 12px; border-radius: 10px; }
+notebook > header tabs tab:checked {
+  background-color: #29395b;
+  box-shadow: inset 0 0 0 1px #425a84;
+  color: #a2f2ff;
+}
+.sidebar { background-color: #121c34; }
+.sidebar row { margin: 1px 5px; }
+.sidebar row:selected { background-color: #2a4165; color: #abf4ff; }
+progressbar progress, scale highlight {
+  background-image: linear-gradient(to right,#8e8aff,#65e6fa);
+  border-radius: 9px;
+}
+scrollbar slider { border-radius: 10px; background-color: #546e9c; }
+scrollbar slider:hover { background-color: #91bcf0; }
+switch, switch slider, scale trough, progressbar trough { border-radius: 18px; }
+switch:checked { background-color: #48cfcc; }
+link, button.link { color: #85d9ff; }
+link:visited, button.link:visited { color: @accent_violet; }
+
+headerbar button.titlebutton.close, headerbar button.titlebutton.minimize, headerbar button.titlebutton.maximize {
+  min-height: 16px;
+  min-width: 16px;
+  margin: 7px 1px;
+  padding: 1px;
+  border-radius: 100%;
+  border: none;
+  box-shadow: inset 0 1px rgba(255,255,255,0.45);
+  background-image: none;
+  color: #16203b;
+}
+headerbar button.titlebutton.close { background-color: #ff7793; }
+headerbar button.titlebutton.minimize { background-color: #ffcd74; }
+headerbar button.titlebutton.maximize { background-color: #57e6c7; }
+headerbar button.titlebutton image { opacity: 0; }
+headerbar button.titlebutton:hover image, headerbar button.titlebutton:focus image { opacity: 1; }
+headerbar button.titlebutton:backdrop { background-color: #64769e; }
+headerbar button.titlebutton:not(.close):not(.minimize):not(.maximize) image { opacity: 1; }
+
+/* Aurora • glass */
+headerbar, .titlebar, toolbar, headerbar:backdrop, .titlebar:backdrop {
+  background-image: linear-gradient(115deg,#314967, #202e4b 39%, #302f54 80%, #25415c);
+  box-shadow: inset 0 1px rgba(221,249,255,.36), inset 0 -1px rgba(174,214,255,.13);
+  border-color: rgba(179,212,255,.2);
+}
+decoration {
+  border-color: rgba(195,230,255,.45);
+  border-radius: 13px;
+  box-shadow: 0 10px 24px rgba(0,7,31,.30);
+}
+.csd decoration { border-radius: 13px; }
+headerbar button:not(.titlebutton), toolbar button:not(.flat), button.combo, button.toggle {
+  background-color: rgba(141,180,240,.08);
+  background-image: linear-gradient(132deg,rgba(208,244,255,.14),rgba(214,184,255,.05));
+  border-color: rgba(205,227,255,.15);
+  box-shadow: inset 0 1px rgba(240,252,255,.20);
+}
+headerbar button:not(.titlebutton):hover, toolbar button:hover {
+  background-image: linear-gradient(144deg,rgba(139,233,255,.28),rgba(170,164,250,.15));
+  border-color: rgba(178,241,255,.48);
+}
+entry, spinbutton, entry.search {
+  background-image: linear-gradient(115deg,#101933,#1d2947);
+  box-shadow: inset 0 1px 2px rgba(0,6,20,.28), 0 1px rgba(200,225,255,.09);
+}
+entry:focus, entry.search:focus { border-color: #94eaff; }
+.sidebar, placessidebar, placessidebar list {
+  background-image: linear-gradient(150deg,#233759,#15243e 48%,#312a51);
+}
+.sidebar row:selected {
+  background-image: linear-gradient(120deg,#355772,#3c416d);
+  box-shadow: inset 0 1px rgba(217,246,255,.3), inset 0 0 0 1px rgba(165,218,255,.14);
+  color: #e0faff;
+}
+iconview.view, iconview.view:hover {
+  background-image: none; background-color: #111b34;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0,7,22,.75);
+}
+iconview.view:selected, iconview.view:selected:focus {
+  background-image: linear-gradient(115deg,#9aeaff,#bcb7ff);
+  color: #101935;
+  text-shadow: none;
+}
+menu, .menu, popover, tooltip, notebook > header {
+  background-image: linear-gradient(130deg,#233655,#192542 44%,#28294b);
+  border-color: rgba(193,220,255,.34);
+}
+menu menuitem:hover, .menu menuitem:hover, modelbutton:hover {
+  background-image: linear-gradient(130deg,#99f0ff,#bebeff);
+  color: #0a1430;
+}
+.sidebar row:not(:selected):not(:hover) { background: transparent; }
+.sidebar row:hover:not(:selected) { background: rgba(165,208,255,.12); }

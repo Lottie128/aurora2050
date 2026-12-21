@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="104" viewBox="0 0 1024 104" role="img" aria-labelledby="title description">
+  <title id="title">Aurora 2050 app icons</title>
+  <desc id="description">Launcher, Files, Image, Editor, Player, Mail, Grimoire, Volume, Toile, TazTerm, System Monitor and Control Center.</desc>
+  <defs>
+    <linearGradient id="dock" x2="1" y2=".15">
+      <stop stop-color="#1f3452"/>
+      <stop offset=".4" stop-color="#172039"/>
+      <stop offset=".79" stop-color="#322e57"/>
+      <stop offset="1" stop-color="#213d5e"/>
+    </linearGradient>
+    <path id="sheen" fill="#fff" opacity=".12" d="M4 20Q4 4 20 4H44Q60 4 60 21Q51 18 29 29Q16 36 4 35Z"/>
+    <linearGradient id="cocon-dash" x2=".24" y2="1"><stop stop-color="#bcb2ff"/><stop offset=".52" stop-color="#736bfc"/><stop offset="1" stop-color="#4620a4"/></linearGradient>
+    <linearGradient id="gloss" x2=".2" y2="1"><stop stop-color="white" stop-opacity=".82"/><stop offset=".55" stop-color="white" stop-opacity=".09"/><stop offset="1" stop-color="white" stop-opacity=".38"/></linearGradient>
+    <linearGradient id="cocon-files" x2=".24" y2="1"><stop stop-color="#73edff"/><stop offset=".52" stop-color="#2597fd"/><stop offset="1" stop-color="#394cee"/></linearGradient>
+    <linearGradient id="cocon-image" x2=".24" y2="1"><stop stop-color="#bcffad"/><stop offset=".52" stop-color="#2ad6ac"/><stop offset="1" stop-color="#008392"/></linearGradient>
+    <linearGradient id="cocon-edit" x2=".24" y2="1"><stop stop-color="#ffe579"/><stop offset=".52" stop-color="#ffad39"/><stop offset="1" stop-color="#ee6539"/></linearGradient>
+    <linearGradient id="cocon-player" x2=".24" y2="1"><stop stop-color="#fda0d3"/><stop offset=".52" stop-color="#e14691"/><stop offset="1" stop-color="#8521cb"/></linearGradient>
+    <linearGradient id="pli" x2=".24" y2="1"><stop stop-color="#8adeff"/><stop offset=".52" stop-color="#1889fa"/><stop offset="1" stop-color="#264adf"/></linearGradient>
+    <linearGradient id="grimoire" x2=".24" y2="1"><stop stop-color="#ffd497"/><stop offset=".52" stop-color="#ff8259"/><stop offset="1" stop-color="#d63f76"/></linearGradient>
+    <linearGradient id="multimedia-volume-control" x2=".24" y2="1"><stop stop-color="#ffc1ee"/><stop offset=".52" stop-color="#8e73f4"/><stop offset="1" stop-color="#413db5"/></linearGradient>
+    <linearGradient id="toile" x2=".24" y2="1"><stop stop-color="#63ecff"/><stop offset=".52" stop-color="#287bff"/><stop offset="1" stop-color="#3649d6"/></linearGradient>
+    <linearGradient id="tazterm" x2=".24" y2="1"><stop stop-color="#536788"/><stop offset=".52" stop-color="#182443"/><stop offset="1" stop-color="#080f25"/></linearGradient>
+    <linearGradient id="cocon-mon" x2=".24" y2="1"><stop stop-color="#5997af"/><stop offset=".52" stop-color="#165669"/><stop offset="1" stop-color="#083047"/></linearGradient>
+    <linearGradient id="cocon-ctrl" x2=".24" y2="1"><stop stop-color="#a2caff"/><stop offset=".52" stop-color="#51649e"/><stop offset="1" stop-color="#242e69"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1022" height="102" rx="26" fill="url(#dock)" stroke="#b1f4ff" stroke-opacity=".4" stroke-width="1.5"/>
+  <g transform="translate(40 20)">
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#cocon-dash)" stroke="url(#gloss)" stroke-width="1.5"/>
+    <use xlink:href="#sheen"/>
+    <g fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="16" y="16" width="13" height="13" rx="4" fill="white" stroke="none"/><rect x="16" y="35" width="13" height="13" rx="4" fill="white" stroke="none"/><rect x="35" y="16" width="13" height="13" rx="4" fill="white" stroke="none"/><rect x="35" y="35" width="13" height="13" rx="4" fill="white" stroke="none"/></g>
+  </g>
+  <g transform="translate(120 20)">
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#cocon-files)" stroke="url(#gloss)" stroke-width="1.5"/>
+    <use xlink:href="#sheen"/>
+    <g fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="#b0edff" stroke="none" d="M12 23q0-4 4-4h9l5 5h18q4 0 4 4v14q0 4-4 4H16q-4 0-4-4Z"/><rect x="12" y="27" width="40" height="20" rx="4" fill="white" stroke="none"/></g>
+  </g>
+  <g transform="translate(200 20)">
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#cocon-image)" stroke="url(#gloss)" stroke-width="1.5"/>
+    <use xlink:href="#sheen"/>
+    <g fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><circle cx="23" cy="23" r="5" fill="white" stroke="none"/><path fill="white" stroke-width="2" d="m13 45 11-12 6 6 11-15 11 21Z"/></g>
+  </g>
+  <g transform="translate(280 20)">
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#cocon-edit)" stroke="url(#gloss)" stroke-width="1.5"/>
+    <use xlink:href="#sheen"/>
+    <g fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M16 20h30M16 30h18M16 40h10"/><path fill="white" stroke-width="2" d="m33 43 15-15 4 4-15 15-6 2Z"/></g>
+  </g>
+  <g transform="translate(360 20)">
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#cocon-player)" stroke="url(#gloss)" stroke-width="1.5"/>
+    <use xlink:href="#sheen"/>
+    <g fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M24 16 49 32 24 48Z" fill="white" stroke-width="3"/></g>
+  </g>
+  <g transform="translate(440 20)">
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#pli)" stroke="url(#gloss)" stroke-width="1.5"/>
+    <use xlink:href="#sheen"/>
+    <g fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="13" y="18" width="38" height="28" rx="5"/><path d="m15 22 17 13 17-13"/></g>
+  </g>
+  <g transform="translate(520 20)">
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#grimoire)" stroke="url(#gloss)" stroke-width="1.5"/>
+    <use xlink:href="#sheen"/>
+    <g fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M14 19Q25 16 32 22Q39 16 50 19V46Q39 43 32 48Q25 43 14 46ZM32 23V47" stroke-width="3.5"/></g>
+  </g>
+  <g transform="translate(600 20)">
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#multimedia-volume-control)" stroke="url(#gloss)" stroke-width="1.5"/>
+    <use xlink:href="#sheen"/>
+    <g fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M15 28v8m8-14v20m9-27v34m9-25v16m8-11v6"/></g>
+  </g>
+  <g transform="translate(680 20)">
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#toile)" stroke="url(#gloss)" stroke-width="1.5"/>
+    <use xlink:href="#sheen"/>
+    <g fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><circle r="19" cx="32" cy="32" stroke-width="2.5"/><path fill="#ff6678" stroke="none" d="M45 18 37 37 27 27Z"/><path fill="white" stroke="none" d="m19 46 18-9-10-10Z"/></g>
+  </g>
+  <g transform="translate(760 20)">
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#tazterm)" stroke="url(#gloss)" stroke-width="1.5"/>
+    <use xlink:href="#sheen"/>
+    <g fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path stroke="#83faff" d="m17 22 11 10-11 10"/><path d="M32 43h14"/></g>
+  </g>
+  <g transform="translate(840 20)">
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#cocon-mon)" stroke="url(#gloss)" stroke-width="1.5"/>
+    <use xlink:href="#sheen"/>
+    <g fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path stroke="#75ffdb" d="M12 34h8l6-14 9 25 7-18 4 7h6"/></g>
+  </g>
+  <g transform="translate(920 20)">
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#cocon-ctrl)" stroke="url(#gloss)" stroke-width="1.5"/>
+    <use xlink:href="#sheen"/>
+    <g fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M15 22h34M15 41h34"/><g stroke-width="3" fill="#364978"><circle cx="25" cy="22" r="6"/><circle cx="39" cy="41" r="6"/></g></g>
+  </g>
+</svg>

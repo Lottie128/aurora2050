@@ -1,0 +1,110 @@
+#cocon-panel {
+  background-image: linear-gradient(to right,#10162a,#1b2645,#151b36);
+  box-shadow: inset 0 -1px rgba(151,191,255,0.24);
+}
+#cocon-panel button.task, #cocon-panel button.clock, #cocon-panel button.status { border-radius: 16px; }
+#cocon-panel button.task.active {
+  background-image: linear-gradient(110deg,#2b4663,#383d6a);
+  box-shadow: inset 0 0 0 1px rgba(150,227,255,0.28);
+}
+#cocon-panel button.clock label { font-weight: bold; }
+#cocon-panel-cal .day.today { color: #071831; }
+#cocon-dock {
+  background-image: linear-gradient(120deg,#1d304d,#242747,#1b213f);
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px rgba(194,227,255,0.32), inset 0 2px rgba(227,245,255,0.08);
+}
+#cocon-dock button, #cocon-panel button, #cocon-dash button.tile { background-image: none; }
+#cocon-dash {
+  background-image: radial-gradient(ellipse at center top,#25355b,#121831);
+}
+#cocon-dash .cat:checked { border-radius: 18px; color: #81eaff; }
+#cocon-dash .hint, #cocon-dash .count { color: #aabbd7; }
+.tazterm-status, .tazterm-status label { color: #aadcef; background-color: #182441; }
+.tazterm-pane-focused { outline-color: #65e6fa; }
+.tazterm-split > separator { background-color: #536b95; }
+headerbar.tazterm-hb button.titlebutton {
+  min-height: 16px;
+  min-width: 16px;
+  padding: 1px;
+  margin: 8px 1px;
+}
+/* Aurora • frosted highlights */
+#cocon-panel {
+  background-image: linear-gradient(118deg, #1f3452, #172039 40%, #322e57 79%, #213d5e);
+  box-shadow: inset 0 -1px rgba(178,210,255,0.37), inset 0 1px rgba(215,245,255,0.08);
+}
+#cocon-panel button.task.active, #cocon-dash .cat:checked {
+  background-image: linear-gradient(125deg,rgba(118,238,254,.25),rgba(198,157,255,.18));
+  box-shadow: inset 0 1px rgba(222,252,255,.48), inset 0 0 0 1px rgba(183,211,255,.30);
+}
+#cocon-dock {
+  background-color: rgba(15,24,48,.40);
+  background-image: linear-gradient(124deg,rgba(177,244,255,.32),rgba(163,202,253,.12) 28%,rgba(235,192,255,.19) 69%,rgba(191,238,255,.30));
+  box-shadow: inset 0 1px rgba(242,255,255,.66), inset 0 0 0 1px rgba(210,239,255,.48), inset 0 -2px rgba(198,198,255,.16);
+}
+#cocon-dock button:hover {
+  background-image: linear-gradient(to bottom,rgba(242,250,255,.22),rgba(194,224,255,.06));
+  box-shadow: inset 0 0 0 1px rgba(225,250,255,.36);
+}
+#cocon-dash {
+  background-image: linear-gradient(125deg,#203859,#171c37 33%,#302b54 78%,#182d51);
+}
+#cocon-dash entry {
+  background-image: linear-gradient(110deg, #1f324d, #242843);
+  border-color: rgba(190,241,255,.56);
+  box-shadow: inset 0 1px rgba(232,247,255,.18);
+}
+#cocon-dash button.tile.selected, #cocon-dash button.tile:hover {
+  background-image: linear-gradient(145deg,rgba(168,245,255,.18),rgba(167,179,255,.08));
+}
+#cocon-dash button.tile label, #cocon-panel label, .sidebar label {
+  text-shadow: 0 1px 2px rgba(0,7,22,.55);
+}
+#cocon-panel-cal, #cocon-notif {
+  background-image: linear-gradient(132deg,#233857,#15253e 40%,#30284a);
+  box-shadow: inset 0 1px rgba(212,248,255,.32);
+}
+
+/* Let glass follow the current light or dark palette. */
+#cocon-panel {
+  background-image: linear-gradient(118deg,mix(@bg_color,#78cdff,.18), @bg_color 43%,mix(@bg_color,#b396ff,.21) 78%,mix(@bg_color,#74d8ff,.17));
+}
+#cocon-panel label, #cocon-panel button, #cocon-dash button.tile label, .sidebar label {
+  text-shadow: 0 1px 2px alpha(@base_color,.6);
+}
+#cocon-dash {
+  background-image: linear-gradient(125deg,mix(@bg_color,#4ea8ff,.20),@bg_color 37%,mix(@bg_color,#a18afa,.20) 73%,mix(@bg_color,#71caff,.21));
+}
+#cocon-dash entry {
+  background-image: linear-gradient(110deg,mix(@base_color,#83cfff,.12),mix(@base_color,#ada0ff,.17));
+  color: @text_color;
+}
+#cocon-dash .cat:checked, #cocon-dash .hint, #cocon-dash .count { color: @fg_color; }
+#cocon-panel-cal, #cocon-notif {
+  background-image: linear-gradient(135deg,mix(@bg_color,#74cdff,.23),@bg_color 38%,mix(@bg_color,#ae8bff,.22));
+}
+#cocon-dock { background-color: alpha(@bg_color,.38); }
+
+/* Aurora controls stay round even when Cocon switches the GTK palette. */
+headerbar button.titlebutton.close,
+headerbar button.titlebutton.minimize,
+headerbar button.titlebutton.maximize {
+  min-width: 16px;
+  min-height: 16px;
+  margin: 7px 1px;
+  padding: 1px;
+  border: none;
+  border-radius: 100%;
+  background-image: none;
+  box-shadow: inset 0 1px rgba(255,255,255,0.45);
+  color: #16203b;
+}
+headerbar button.titlebutton.close { background-color: #ff7793; }
+headerbar button.titlebutton.minimize { background-color: #ffcd74; }
+headerbar button.titlebutton.maximize { background-color: #57e6c7; }
+headerbar button.titlebutton.close image,
+headerbar button.titlebutton.minimize image,
+headerbar button.titlebutton.maximize image { opacity: 0; }
+headerbar button.titlebutton:hover image,
+headerbar button.titlebutton:focus image { opacity: 1; }
