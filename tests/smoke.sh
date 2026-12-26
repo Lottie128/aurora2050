@@ -13,6 +13,10 @@ printf '[desktop]\nwallpaper=/prior.jpg\n[files]\nview=grid\n' > "$HOME/.config/
 cp -R "$HOME/.config" "$work/before"
 sh install.sh
 cmd="$HOME/.local/bin/aurora"
+installed="$HOME/.local/share/aurora2050-theme"
+for f in LICENSE LICENSE-MIT LICENSING.md themes/SLITAZ-COPYING; do cmp "$f" "$installed/$f"; done
+grep -Fq "Permission is hereby granted" "$installed/LICENSE-MIT"
+grep -Fq "GNU GENERAL PUBLIC LICENSE" "$installed/LICENSE"
 if sh install.sh 2>/dev/null; then exit 1; fi
 for palette in dark light dark; do
     "$cmd" "$palette"

@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint and smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools (shellcheck, Openbox for its default rc.xml, XML and SVG checks)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y shellcheck openbox libxml2-utils
+      - name: shellcheck (POSIX sh)
+        run: shellcheck -s sh -S warning install.sh aurora glass/full glass/lean tests/smoke.sh tests/preflight.sh
+      - name: Every SVG icon and Openbox theme file is well-formed XML
+        run: |
+          find icons -name '*.svg' -print0 | xargs -0 -n 50 xmllint --noout
+          find themes -name '*.xml' -print0 | xargs -0 -r xmllint --noout
+      - name: Smoke test (install, switch palettes, restore, uninstall in a throwaway home)
+        run: sh tests/smoke.sh
+      - name: Prerequisite check (single-architecture, multiarch and missing layouts)
+        run: sh tests/preflight.sh

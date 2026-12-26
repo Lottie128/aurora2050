@@ -43,6 +43,34 @@ link() {
     esac
 }
 
+any_exists() {  # true if at least one of the given paths exists (unmatched globs stay literal and fail)
+    for candidate in "$@"; do
+        [ -e "$candidate" ] && return 0
+    done
+    return 1
+}
+
+preflight() {
+    # Parts of a standard SliTaz Cocon install that Aurora builds on. Missing parts are reported, not hidden.
+    # AURORA_SYSROOT lets the tests point this at a sample system.
+    sys=${AURORA_SYSROOT:-}
+    missing=""
+    [ -d "$sys/usr/share/icons/SliTaz-Dark-Icons" ] && [ -d "$sys/usr/share/icons/SliTaz-Light-Icons" ] \
+        || missing="$missing
+  - the SliTaz-Dark-Icons and SliTaz-Light-Icons icon sets (app icons will fall back to plain ones)"
+    any_exists "$sys"/usr/lib/gtk-2.0/*/engines/libclearlooks.so "$sys"/usr/lib/*/gtk-2.0/*/engines/libclearlooks.so \
+        || missing="$missing
+  - the GTK 2 Clearlooks engine (older GTK 2 apps will look plain)"
+    any_exists "$sys"/usr/lib/gdk-pixbuf-2.0/*/loaders/*svg* "$sys"/usr/lib/*/gdk-pixbuf-2.0/*/loaders/*svg* \
+        || missing="$missing
+  - SVG image support (librsvg; without it the Aurora icons cannot be shown)"
+    if [ -n "$missing" ]; then
+        echo "Note: these parts of a standard SliTaz Cocon desktop were not found:$missing"
+        echo "A full SliTaz Cocon install includes them. On a minimal install, add them with the package manager (tazpkg)."
+        echo "Aurora is installed anyway; it will look right once they are present."
+    fi
+}
+
 case "${1:-install}" in
     install)
         if [ -e "$root" ] || [ -L "$root" ]; then
@@ -53,11 +81,12 @@ case "${1:-install}" in
         links
         mkdir -p "$HOME/.local/share"
         mkdir "$root"
-        cp -R aurora themes icons glass cocon.css Refraction.jpg LICENSE README.md "$root/"
+        cp -R aurora themes icons glass cocon.css Refraction.jpg LICENSE LICENSE-MIT LICENSING.md README.md "$root/"
         chmod +x "$root/aurora" "$root/glass/lean" "$root/glass/full"
         action=install
         links
         echo "Installed. Run ~/.local/bin/aurora dark or ~/.local/bin/aurora light."
+        preflight
         ;;
     uninstall)
         if [ ! -f "$root/aurora" ] || [ -L "$root" ]; then
@@ -74,5 +103,6 @@ case "${1:-install}" in
         mv "$root" "$saved/"
         echo "Unlinked Aurora. The installed files were saved in $saved."
         ;;
-    *) echo "Usage: sh install.sh [install|uninstall]" >&2; exit 2 ;;
+    preflight) preflight ;;
+    *) echo "Usage: sh install.sh [install|uninstall|preflight]" >&2; exit 2 ;;
 esac

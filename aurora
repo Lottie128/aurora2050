@@ -88,6 +88,8 @@ mkdir -p "$gtk" .config/openbox
 settings() {
     source=$1
     if [ ! -f "$source" ]; then source=${3:-/dev/null}; fi
+    # the system default may be absent too (minimal installs): start from empty
+    if [ ! -f "$source" ]; then source=/dev/null; fi
     tmp=$(mktemp "$1.XXXXXX")
     awk -v section="$2" '
         FILENAME == "-" {
